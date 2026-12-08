@@ -107,13 +107,13 @@ Help me build a fraud classifier for the data in data/.
 
 **1. Which pieces to set up.** The agent shows what it found (only `data/` and this guide, no environment manager, no `src/` layout, no git) and asks you to select each piece you want. Select all that apply.
 
-| Piece              | What the agent does                                                                                         | Recommended                     |
-|--------------------|-------------------------------------------------------------------------------------------------------------|---------------------------------|
-| Python environment | Creates a managed environment (pixi or uv) with a default runtime, agent tooling and a dev env, with skore installed | Yes                             |
+| Piece              | What the agent does                                                                                                                          | Recommended                     |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|
+| Python environment | Creates a managed environment (pixi or uv) with a default runtime, agent tooling and a dev env, with skore installed                         | Yes, with uv                    |
 | Workspace layout   | Scaffolds `journal/`, `experiments/`, `audit/`, `data_analysis/`, `tests/` and `src/<package>/`, following the standard ML project structure | Yes                             |
-| Editable install   | Installs `src/<package>/` in editable mode so experiment scripts can import it                               | Yes, needs the workspace layout |
-| Git                | Initialises a repository, adds ignore rules and makes a first commit, so each later stage can be committed   | Yes                             |
-| Other              | Anything else you want set up, in your own words                                                             | Not needed here                 |
+| Editable install   | Installs `src/<package>/` in editable mode so experiment scripts can import it                                                               | Yes, needs the workspace layout |
+| Git                | Initialises a repository, adds ignore rules and makes a first commit, so each later stage can be committed                                   | Yes                             |
+| Other              | Anything else you want set up, in your own words                                                                                             | Not needed here                 |
 
 Use the arrow keys to move, **Space** to select, and **Enter** to submit. In the demo, all four pieces are selected.
 
@@ -140,7 +140,32 @@ Answer them as you would on a real project.
 
 *17:10 · about 10 min*
 
-Let the agent run its exploratory analysis, then dig into what matters to you. Its findings decide the framing in the next step, so this is where most mistakes are avoided.
+Once setup is done, the agent's rule is data understanding first: `data_analysis/` is still empty and it has no facts yet on the four tables.
+
+#### The agent asks
+
+**How do you want to start building the fraud classifier?**
+
+| Option                       | What happens                                                                                                                                                                                                                              | Recommended |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
+| Explore the data first       | The agent profiles the four tables (quality, fraud rate over time, leakage suspects like the blank `zip` and `merchant_state`, candidate risk factors), writes `data_analysis/data_analysis.py` and the Data understanding section of the journal, then moves on to framing | Yes         |
+| Go straight to modelling     | Skips the recorded exploration and goes straight to target, metric, split and baseline. You supply the dataset facts yourself, and nothing is written in the journal for data understanding                                              |             |
+| Other                        | Anything else, in your own words                                                                                                                                                                                                          |             |
+
+**Choose to explore first.** Skipping is possible, but the exploration is what feeds every later decision. The framing in the next step (which columns to trust, how to split over time, which metric fits a 1.9% fraud rate) relies on these facts. Without them, the journal has no record of why those choices were made, and issues like a leaking column or a drifting fraud rate only show up later, as a model that looks great offline and fails in production.
+
+#### Before exploring, the agent asks how
+
+The agent then sets up the analysis with a few practical questions. Some are about tooling, others depend on the shape of your data, so they change from one project to the next. On this data, expect these.
+
+| Question                         | Options                                                                     | Recommended                                                                                                     |
+|----------------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Dataframe library                | pandas, polars, other                                                       | pandas: what skrub's `TableReport` and seaborn expect natively, and joins on the keys stay simple               |
+| How to group the files to profile | One profile per file, one joined table, your own grouping, other           | One profile per file: the four tables have different schemas, and separate profiles keep each table's quality issues visible. The join comes later, when building features |
+
+The agent installs what the analysis needs (for example skrub, matplotlib and seaborn). If a question is unclear, ask the agent to explain the trade-off before you answer.
+
+Let the agent run its exploratory analysis, then dig into what matters to you. This is where most mistakes are avoided.
 
 *Agent output*
 
@@ -150,7 +175,23 @@ is_fraud  1 on 96 rows (1.92%)
 zip null on 93.8% of frauds vs 12.8% of legitimate rows
 ```
 
+#### Go further in the exploration
+
+Once the first analysis is recorded (one TableReport page per table, the class balance, the `zip`/`merchant_state` null-rate flag, the text-typed money columns), the agent asks what to add before framing the modelling decision. **This is where you dig deeper and ask your own questions.**
+
+| Option                                     | What happens                                                                                                                                      |
+|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| Choose an additional pre-defined option     | The agent names the analyses that apply here (interactions, hypothesis tests, subgroups, time series, join keys and coverage) and you pick        |
+| Provide a query to extend the exploration   | You describe an analysis (a table, a test, a plot) and the agent adds it to the notebook and refreshes the artifacts                              |
+| Automatic exploration of the data and problem | The agent reasons over the recorded EDA and searches the literature on card-fraud practice, then proposes measurements worth running. No model is fitted |
+| Describe a plot                            | You name a chart (fraud rate by payment channel, amount by class, fraud over months) and the agent adds the cells                                 |
+| Close                                      | Ends the stage: notebooks, site and a commit, then on to the modelling decision                                                                   |
+
+You can go round this loop several times. Choose **Close** only when you are happy with what you know about the data.
+
 #### Questions to ask
+
+Pick **Provide a query to extend the exploration**. The agent then suggests a few analyses of its own (fraud rate by payment channel, month by month, join coverage, amount by class). To ask your own question, choose **Other** and type it. Try these, one at a time.
 
 *Prompts to Skore agent*
 
@@ -164,9 +205,11 @@ Which variables would a fraud analyst use as rules? For each, is it explainable,
 
 On this data, the fraud rate is not flat. It peaks in February at 2.4% and falls to 1.4% in June. A blank `zip`, a blank `merchant_state` and an online payment go together: 94% of frauds are online payments, against 12% of legitimate ones. The agent flags both for framing.
 
+**Tip · signal or leak?** Before you conclude that a blank `zip` leaks the label, ask the agent why it is blank. On this data, every online payment (689 rows, `merchant_city` = "ONLINE") has both `zip` and `merchant_state` blank: an online payment has no physical location. The blank is explained by the payment channel, not by the fraud label, so it carries the same signal as `use_chip`. Checking where a suspicious pattern comes from is the habit to keep.
+
 #### Bring in the research literature
 
-Card fraud is a well-studied topic. During exploration, the agent asks whether you have a relevant paper to share. Give it the link, or ask for automatic research. It uses the paper to propose risk factors, derived features or analyses worth checking in the data, and keeps a trace of it, the reference and what it drew from it, in the journal and in `report.html`.
+Card fraud is a well-studied topic. During exploration, the agent asks whether you have a relevant paper to share. Give it the link, or pick **Automatic exploration of the data and problem** to let it search the literature. It uses the paper to propose risk factors, derived features or analyses worth checking in the data, and keeps a trace of it, the reference and what it drew from it, in the journal and in `report.html`.
 
 *Prompt to Skore agent*
 
@@ -176,7 +219,7 @@ Do our data confirm or contradict the paper's main findings? Show me the analysi
 
 The agent checks the paper's claims against the data rather than taking them at face value. Findings that do not hold on this dataset are recorded as such. On this data, frauds are larger, with a median of \$104.48 against \$27.88, and 128 payments share their timestamp with another one.
 
-**Tip.** Plain-language plot requests become notebook cells, and the agent reads its own figure before it writes the conclusion. Open `report.html` to see the exploration before you move on.
+**Tip.** Plain-language plot requests (**Describe a plot**) become notebook cells, and the agent reads its own figure before it writes the conclusion. Open `report.html` to see the exploration before you move on.
 
 **Checkpoint:** A Data understanding section in the journal, including how fraud changes over time, and an EDA tab in `report.html`. If you shared a paper, it is referenced there, and its hypotheses appear in the ideas with their source.
 
