@@ -368,9 +368,11 @@ def business_metric(y_true, y_pred, amount):
 
 ## Questions to take back to your projects
 
-- What worked, what was missing, what you would need to use this on your own projects.
-- Fraud labels arrive late, after chargebacks. How long a gap should the split leave, and what would make the labels more reliable?
-- How often would you refit this model in production, and what would trigger it?
+- What worked, what was missing, and what you would need to use Skore agent on your own projects.
+- Which decisions in your current projects are never written down: the metric, the validation split, why a feature was dropped? What would change if they were locked and traced in a journal?
+- How do you compare models today across people and months? Could your team agree on one protocol and one place, like Skore Hub, to compare every run?
+- Which checks would you add to every audit, from your own domain or past incidents?
+- When you hand a model over, to a colleague, a reviewer or production, what does the receiver need to trust and reproduce it?
 - Going further: how Probabl can support Technology & Strategy in adapting the agent to your own methods (for example, starting a project from an ML use-case "ID card"), working alongside your engineers so the know-how stays with your team.
 
 ### Go further
