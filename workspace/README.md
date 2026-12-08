@@ -76,8 +76,7 @@ The agent leads the workflow. Your job is to steer it, question it and make the 
 *17:00 · about 5 min*
 
 1. **Join Skore Hub.** Open the invitation and create an account if you don't have one. [Open the Skore Hub invitation →](https://api.skore.probabl.ai/identity/invitations/42fb3c42-d291-43e7-af40-7de5e4df4e39?success_uri=https://skore.probabl.ai/login/success)
-2. **Open your environment.** Go to [workshop.probabl.ai](https://workshop.probabl.ai/), click the **Sign in with Probabl** button, then click **Start my server**. A page tells you that your environment is preparing. It takes a moment.
-3. **Find your way around.** You land in VS Code, in your browser:
+2. **Find your way around.** You land in VS Code, in your browser:
    - the **Explorer** on the left, with `data/` (the fraud dataset), `img/` and this `README.md`;
    - this guide, open in the middle;
    - the **Skore Agent** panel on the right, where you type your requests.
@@ -87,11 +86,10 @@ The agent leads the workflow. Your job is to steer it, question it and make the 
    ![The workshop environment in VS Code, with the Explorer on the left, the README preview in the middle and the Skore Agent panel on the right](img/environment.webp)
 
    What you should see once your environment is ready.
-4. **Check the agent.** In the **Skore Agent** panel, type `hello` and wait for the answer.
 
 All you need is a laptop with a recent browser. You can talk to the agent in French or English.
 
-**Checkpoint:** You are logged in to Skore Hub, your project is open and the agent replied.
+**Checkpoint:** You are logged in to Skore Hub and your environment is open.
 
 ### Step 1 — Setup
 
