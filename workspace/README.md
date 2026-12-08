@@ -281,7 +281,9 @@ The agent builds a simple, explainable baseline, here a logistic regression. Eac
 |------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|-------------|
 | Approve the baseline design note. Logistic regression on six fields (amount, use_chip, mcc, merchant_id, merchant_city, hour), scored by average precision | Approve                               | Approve     |
 | The smoke test is green. Run the full evaluation on 5,003 transactions                                                                                     | Evaluate                              | Evaluate    |
-| Where to store the reports. Local, Skore Hub or MLflow                                                                                                     | Skore Hub, for the shared leaderboard | Local       |
+| Where to store the reports. Local, Skore Hub or MLflow                                                                                                     | Skore Hub, for the shared leaderboard | Skore Hub   |
+
+**Choose Skore Hub for report storage.** The agent may recommend Local project, but local reports stay on this machine and are not sent to Skore Hub. Pick **Skore Hub** so your runs appear in the shared project, where you compare them in Step 6 and share them by ID in Step 7.
 
 *Agent output*
 
