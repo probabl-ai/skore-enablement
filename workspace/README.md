@@ -87,7 +87,7 @@ The agent leads the workflow. Your job is to steer it, question it and make the 
 
    What you should see once your environment is ready.
 
-All you need is a laptop with a recent browser. You can talk to the agent in French or English.
+You can talk to the agent in French or English.
 
 **Checkpoint:** You are logged in to Skore Hub and your environment is open.
 
@@ -105,13 +105,26 @@ Help me build a fraud classifier for the data in data/.
 
 #### The agent asks
 
-| Question               | Recommended                                                 | In the demo       |
-|------------------------|-------------------------------------------------------------|-------------------|
-| Setup pieces           | Python environment, workspace layout, editable install, git | All four          |
-| Manage the environment | Yes, the agent installs what a stage needs                  | Yes               |
-| Package name           | `fraud_detection`, from the folder name                     | `fraud_detection` |
-| Auto-commit            | On, each finished stage is committed                        | On                |
-| Snapshot               | Yes, commit the data as it is before setup                  | Yes               |
+**1. Which pieces to set up.** The agent shows what it found (only `data/` and this guide, no environment manager, no `src/` layout, no git) and asks you to select each piece you want. Select all that apply.
+
+| Piece              | What the agent does                                                                                         | Recommended                     |
+|--------------------|-------------------------------------------------------------------------------------------------------------|---------------------------------|
+| Python environment | Creates a managed environment (pixi or uv) with a default runtime, agent tooling and a dev env, with skore installed | Yes                             |
+| Workspace layout   | Scaffolds `journal/`, `experiments/`, `audit/`, `data_analysis/`, `tests/` and `src/<package>/`, following the standard ML project structure | Yes                             |
+| Editable install   | Installs `src/<package>/` in editable mode so experiment scripts can import it                               | Yes, needs the workspace layout |
+| Git                | Initialises a repository, adds ignore rules and makes a first commit, so each later stage can be committed   | Yes                             |
+| Other              | Anything else you want set up, in your own words                                                             | Not needed here                 |
+
+Use the arrow keys to move, **Space** to select, and **Enter** to submit. In the demo, all four pieces are selected.
+
+**2. Follow-up choices.** Once the pieces are chosen, the agent asks a few more questions.
+
+| Question               | Recommended                                    | In the demo       |
+|------------------------|------------------------------------------------|-------------------|
+| Manage the environment | Yes, the agent installs what a stage needs     | Yes               |
+| Package name           | `fraud_detection`, from the folder name        | `fraud_detection` |
+| Auto-commit            | On, each finished stage is committed           | On                |
+| Snapshot               | Yes, commit the data as it is before setup     | Yes               |
 
 Answer them as you would on a real project.
 
