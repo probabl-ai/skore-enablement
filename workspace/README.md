@@ -229,20 +229,30 @@ The agent checks the paper's claims against the data rather than taking them at 
 
 The agent proposes a target, metric and validation strategy. This is where your business knowledge counts most. Every later experiment reuses these decisions, so this is where you set the rules of the game.
 
-![VS Code with the project site open and Skore agent asking the framing questions about the fraud classifier](img/frame-vscode.webp)
+![VS Code with the journal open in report.html and the Skore Agent panel asking what the model's output is judged on, with Probabilities recommended](img/frame-vscode.webp)
 
-The agent asks the framing questions in your editor.
+The agent asks the framing questions in the Skore Agent panel, with the journal open in `report.html` next to it.
 
 #### The agent asks
 
-| Question                                             | Recommended                                                                        | In the demo         |
-|------------------------------------------------------|------------------------------------------------------------------------------------|---------------------|
-| What is the output judged on                         | Probabilities, ranked or thresholded later                                         | Probabilities       |
-| How a new transaction arrives                        | Time. Train on the past, score later transactions, with a gap for labels to settle | Time                |
-| Use `zip`, `merchant_state` and `errors` as features | Exclude until their provenance is confirmed                                        | Exclude             |
-| Metric                                               | Average precision, which focuses on the rare fraud class                           | Average precision   |
-| Baseline                                             | Logistic regression on parsed transaction fields                                   | Logistic regression |
-| Time-ordered refits                                  | 5                                                                                  | 5                   |
+The agent asks one question at a time. Here is the sequence, with the answers used in the demo.
+
+| Card           | What the agent asks                                                                 | In the demo                           |
+|----------------|-------------------------------------------------------------------------------------|---------------------------------------|
+| Goal           | What is the model's output judged on: probabilities or point labels?               | Probabilities                         |
+| Arrival        | How does a new case arrive: over time, or as new groups?                            | Time                                  |
+| Horizon        | How far ahead of the event is the prediction made?                                  | 0 hour (scored at payment time)       |
+| Gap            | How long between training data and scoring, for labels to settle?                   | 30 days                               |
+| Date role      | Is `date` a feature, or only used to order the data?                                | Sort key only                         |
+| Generalize     | Must the model generalise to unseen groups (cards, clients)?                         | n/a                                   |
+| Known fields   | Which fields are known at prediction time?                                          | Transaction fields, no leak suspects  |
+| Metric role    | Is the metric used to rank payments or to judge a fixed decision?                   | Ranking                               |
+| Metric         | Which metric?                                                                       | Average precision                     |
+| Baseline       | Which baseline model?                                                               | Logistic regression                   |
+| Baseline note  | What goes into the baseline?                                                        | Logistic on parsed transaction fields |
+| Folds          | How many time-ordered folds?                                                        | 5 folds                               |
+
+**Where `zip` is excluded.** There is no separate question for it. Answering **Known fields** with *Transaction fields, no leak suspects* keeps the transaction fields and drops the columns the exploration flagged as leak suspects: `zip`, `merchant_state` and `errors`. To keep one of them, pick **Other** on that card and say which, and why.
 
 #### Questions to ask
 
