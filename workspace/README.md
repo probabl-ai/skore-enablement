@@ -1,10 +1,10 @@
-**Probabl x DecideOM · Skore agent tutorial**
+**Probabl x Technology & Strategy · Skore agent tutorial**
 
 # Skore agent tutorial, from a question to a model you can defend
 
-A hands-on session to take Skore agent in hand on a real use case: a fraud classifier for card transactions. You steer, question and decide. The agent runs the experiments and keeps the trace.
+A hands-on session for data scientists to get to grips with Skore agent on a real use case: a fraud classifier for card transactions. You steer, question and decide. The agent runs the experiments and keeps the trace.
 
-**1 December 2026 · 14:00–16:00 · Remote** · 2 h, hands-on · Use case: card fraud
+**Wednesday 9 December 2026 · 16:00–18:00 (Paris time) · Remote** · 2 h · Use case: card fraud
 
 ![Skore Hub trade-off chart of average precision against predict time for every run, with the Pareto front highlighted](img/pareto.webp)
 
@@ -14,20 +14,23 @@ Where you will end up. Every run of the fraud project in Skore Hub.
 
 *Read time · 3 min*
 
-### By the end of the session, you will have
+### By the end of the session, you will
 
-- Run the **classic Skore workflow** end to end: setup, data exploration, modelling decision, baseline, audit and iteration.
-- Learned to **steer the agent's experimentation**: adding and challenging hypotheses, triaging ideas into a backlog, and reading the journal and `report.html` as a trace of the project.
+- Understand **how Skore agent works**: the methodology it applies, the workspace it keeps, and where you stay in control.
+- Have run the **classic Skore workflow** end to end yourself: setup, data exploration, modelling decision, baseline, audit and iteration.
+- Know how to **steer the agent's experimentation**: adding and challenging hypotheses, triaging ideas into a backlog, and reading the journal and `report.html` as a trace of the project.
 
 Building a predictive model is more than writing code. AI is very good at code, but on its own it gives you a model nobody can explain and a run nobody can repeat. Skore agent runs the experiments with you and applies the scikit-learn maintainers' methodology at every step. You are still the decision-maker.
 
 ### Agenda at a glance
 
-| Time          | Block                                                                   | Format                                                                                      |
-|---------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| 14:00 – 14:15 | Introduction · 15 min                                                   | [Environment check](#before-you-start) and [methodology](#the-methodology-behind-the-agent)    |
-| 14:15 – 15:45 | Hands-on use case · 1 h 30                                               | [Guided workflow](#lab-1--classic-workflow), then [exploration and comparison](#free-exploration) |
-| 15:45 – 16:00 | [Wrap-up and next steps](#wrap-up-and-next-steps) · 15 min                | Group discussion                                                                            |
+| Time          | Block                                                                       | Format                                         |
+|---------------|-----------------------------------------------------------------------------|------------------------------------------------|
+| Before 16:00  | [Environment setup](#before-the-session--environment-setup) · 10 min       | On your own, before the session starts         |
+| 16:00 – 16:45 | [How Skore agent works](#how-skore-agent-works) · 45 min                   | Presentation and live demo                     |
+| 16:45 – 17:00 | [Questions](#questions) · 15 min                                           | Open Q&A                                       |
+| 17:00 – 18:00 | [Guided lab](#guided-lab--classic-workflow) · 1 h                          | Hands-on, step by step                         |
+| After         | [Going further](#going-further-after-the-session)                          | On your own, with the same environment         |
 
 ### The use case
 
@@ -42,40 +45,50 @@ You answer one question for a card issuer. Is this payment fraud, before it sett
 
 They join on clean keys and cover January to June 2016.
 
-## Before you start
+## Before the session · Environment setup
 
-*14:00 – 14:05 · 5 min*
+*Before 16:00 · about 10 min · please do this ahead of time, so the lab can start on the dot*
 
-### Join Skore Hub
+### 1. Join Skore Hub
 
 Open the invitation and create an account if you don't have one.
 
-[Open the Skore Hub invitation →](https://api.skore.probabl.ai/identity/invitations/123bb7d6-aab5-44b1-bb10-c46afddb5aab?success_uri=https://skore.probabl.ai/login/success)
+[Open the Skore Hub invitation →](https://api.skore.probabl.ai/identity/invitations/42fb3c42-d291-43e7-af40-7de5e4df4e39?success_uri=https://skore.probabl.ai/login/success)
 
-### What you need
+### 2. What you need
 
 A laptop with a recent browser. Nothing to install locally.
 
-### The environment, shared on the day
+### 3. Open your environment
 
-- A link to a hosted VS Code environment and a password.
+- Open the link to the hosted VS Code environment and enter the password you received.
 - When prompted, enter your **first name**, then start a project. Each project is your own copy of the tutorial, so files never get mixed between participants. To try another approach from scratch, click **Change project** at the bottom left of VS Code and start a new one. Your other projects stay as they are.
 - Everything is pre-installed: Python packages, the agent harness (`pi`) and the Skore extensions.
 - The fraud dataset is already in `data/`.
 
-### Starting the agent
+### 4. Check that the agent answers
 
-Pi is already running in the **pi** tab, next to this guide. Click it and type your request. If you close it, open a terminal in VS Code and type `pi`.
+Pi is already running in the **pi** tab, next to this guide. Click it and type `hello`. If you close it, open a terminal in VS Code and type `pi`. Don't start the use case yet, we will do it together at 17:00.
 
 **Language.** You can talk to the agent in French or English, whichever you prefer.
 
-**Checkpoint:** You are logged in to Skore Hub and the agent is waiting for your instructions.
+**Checkpoint:** You are logged in to Skore Hub, your project is open in VS Code and the agent replied. If anything fails, tell us at the start of the session.
 
-## The methodology behind the agent
+## How Skore agent works
 
-*14:05 – 14:15 · 10 min*
+*16:00 – 16:45 · 45 min · presentation and live demo*
 
-The agent follows the same steps a senior data scientist would, and records them in a structured workspace. Before the labs, here are the parts you will interact with.
+We run the same fraud use case live, on screen, so you see the whole loop once before doing it yourself.
+
+### Why an agent, and why this one (10 min)
+
+- A coding assistant writes a model in minutes. What it does not give you is a framing you agreed on, a fair comparison between runs, and a trace you can hand to a colleague or an auditor.
+- Skore agent applies the methodology of the scikit-learn maintainers: explore before modelling, lock the evaluation protocol, start from a simple baseline, audit every report, change one thing at a time.
+- You keep the decisions. The agent proposes, asks, and waits for your approval at each gate.
+
+### The workspace the agent keeps (10 min)
+
+The agent follows the same steps a senior data scientist would, and records them in a structured workspace.
 
 | Workspace element      | What it holds                                                                                                                                                  | Who writes it                     |
 |------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
@@ -85,20 +98,52 @@ The agent follows the same steps a senior data scientist would, and records them
 | **Backlog**            | Ideas that survived triage and are worth running.                                                                                                              | Promoted from Ideas during triage |
 | **report.html**        | A readable view of the journal for humans, generated by the Skore CLI and kept in sync with the Markdown files.                                                | Generated automatically           |
 
-### Two principles to keep in mind
+#### Two principles to keep in mind
 
 - **Triage after every experiment.** Ideas accumulate quickly. Between experiments, the agent stops to sort them with you: which are promising, which are noted and set aside. Your ideas are challenged too, not taken for granted.
 - **Ask the agent rather than editing files by hand.** The Markdown files are for the agent, the HTML report is for you. Asking the agent keeps both in sync. If you do edit a file directly, the agent picks up the change at the next triage.
 
-## Lab 1 — Classic workflow
+### The experiment loop, live (20 min)
 
-*14:15 – 15:00 · 45 min*
+1. **Setup and exploration.** One sentence of intent starts the run. The agent creates the workspace, then explores the four tables and flags what matters for framing: a fraud rate that drifts from 2.4% in February to 1.4% in June, and a blank `zip` on 94% of frauds that may leak the label.
+2. **Framing.** Target, metric and validation split are agreed and locked. On this data, a shuffled split flatters the baseline: average precision 0.431, against 0.367 with a time-ordered split.
+3. **Gated experiments.** Design note, then smoke test, then full evaluation. Nothing runs at full scale until you approve the design.
+4. **Audit.** The agent reads the report back and runs Skore's automated checks. Each issue becomes an idea, traced to its source.
+5. **Triage and iterate.** Ideas are promoted to the backlog, set aside or dropped. The next experiment comes from the backlog.
+6. **Compare and share.** Every run is scored on the same folds, so runs line up in `report.html` and on Skore Hub. Every report has an ID a colleague can reload.
+
+![The Checks section of the project site for 01_baseline_logistic, with two issues, SKD002 potential underfitting and SKD004 high class imbalance](img/audit-checks.webp)
+
+The audit of the baseline, opened from `report.html`.
+
+### Long runs in the cloud (5 min)
+
+Start Skore agent from the agents tab on Skore Hub and the full evaluation keeps running in the cloud. You can close your laptop and follow it from your phone.
+
+![Skore Hub agents tab, with Skore Agent running in the cloud and closing an audit on the fraud model](img/cloud-agent.webp)
+
+Skore agent running in the cloud, from the agents tab on Skore Hub.
+
+## Questions
+
+*16:45 – 17:00 · 15 min · open Q&A*
+
+Anything on the agent, the methodology or how it would fit your own projects. Some questions to get started:
+
+- How does the agent decide when to stop and ask you, and when to carry on?
+- What happens to the trace when two people work on the same project?
+- How would you plug in your own metrics, checks or internal conventions?
+- What data leaves your infrastructure, and when?
+
+## Guided lab · Classic workflow
+
+*17:00 – 18:00 · 1 h · hands-on*
 
 The agent leads the workflow. Your job is to steer it, question it and make the decisions. Suggested prompts are given for each step. In your own words is fine.
 
 ### Step 1 — Setup
 
-*14:15 · about 5 min*
+*17:00 · about 5 min*
 
 One sentence of intent starts the run. The agent reads the folder first and finds only data, with no Python project, no package and no git. Setup comes before any model code.
 
@@ -130,7 +175,7 @@ Answer them as you would on a real project.
 
 ### Step 2 — Explore
 
-*14:20 · about 10 min*
+*17:05 · about 12 min*
 
 Let the agent run its exploratory analysis, then dig into what matters to you. Its findings decide the framing in the next step, so this is where most mistakes are avoided.
 
@@ -174,7 +219,7 @@ The agent checks the paper's claims against the data rather than taking them at 
 
 ### Step 3 — Frame the modelling decision
 
-*14:30 · about 5 min*
+*17:17 · about 7 min*
 
 The agent proposes a target, metric and validation strategy. This is where your business knowledge counts most. Every later experiment reuses these decisions, so this is where you set the rules of the game.
 
@@ -210,7 +255,7 @@ Transactions arrive over time. Should cross-validation respect time order too?
 
 ### Step 4 — Baseline
 
-*14:35 · about 5 min*
+*17:24 · about 6 min*
 
 The agent builds a simple, explainable baseline, here a logistic regression. Each experiment passes the same gates. You approve a design note, the agent builds the pipeline and runs a smoke test, then it evaluates the model on the locked folds. Nothing runs at full scale until you have approved the design.
 
@@ -238,7 +283,7 @@ Numbers from a scikit-learn run of the same baseline on this data, with five tim
 
 ### Step 5 — Audit and triage
 
-*14:40 · about 10 min*
+*17:30 · about 10 min*
 
 After the baseline, the agent audits the experiment. It reads the report back without changing it and runs Skore's checks on it. The audit gives you two things. The checks, which flag issues and tips on the report. And the ideas, questions for the next experiments, each traced to the check or the design note it came from.
 
@@ -278,7 +323,7 @@ The backlog on the project site.
 
 ### Step 6 — Iterate and compare
 
-*14:50 · about 7 min*
+*17:40 · about 12 min*
 
 Run one or two backlog items and compare them with the baseline.
 
@@ -331,7 +376,7 @@ Your scores depend on your choices, so they will differ. When a run stands out, 
 
 ### Step 7 — Share and reproduce
 
-*14:57 · about 3 min*
+*17:52 · about 5 min*
 
 Every report has an ID. Give it to a colleague and they load the same run, with its metrics, its pipeline and its checks.
 
@@ -343,16 +388,22 @@ Auto-commit was on, so each stage is also a git commit. Any run can be checked o
 
 **Checkpoint:** You opened a report on Skore Hub and reloaded one report by its ID.
 
-## Free exploration
+### Close
 
-*15:00 – 15:45 · 45 min*
+*17:57 · 3 min*
+
+Your environment stays open after the session. Pick up where you left off with the suggestions below.
+
+## Going further after the session
+
+*On your own, in the same environment*
 
 Start by adding a business metric and comparing TabICL with your other candidates, then explore whatever interests you most. Some suggestions.
 
 - **A custom business metric.** Describe what a decision costs and ask the agent to build a metric for it, then register it with [`report.metrics.add()`](https://docs.skore.probabl.ai/0.29/reference/api/skore.CrossValidationReport.metrics.add.html). Or try a metric that breaks on this data, accuracy at 1.9% fraud, and see how it is challenged.
 - **Your own checks** with [`report.checks.add()`](https://docs.skore.probabl.ai/0.29/reference/api/skore.CrossValidationReport.checks.add.html). Ask the agent to add one and rerun the audit.
 - **Tabular foundation models.** Ask the agent to try TabICL on the same time windows and with the same checks as every other run. If time allows, also try TabPFN.
-- **Setting the alert cutoff.** Ask the agent to use your Lab 1 model to rank payments for manual review within an alert budget. What can this ranking tell us, and what can't it? A high score flags a payment for review, it does not prove fraud.
+- **Setting the alert cutoff.** Ask the agent to use your guided-lab model to rank payments for manual review within an alert budget. What can this ranking tell us, and what can't it? A high score flags a payment for review, it does not prove fraud.
 
 **Tip · a business metric for fraud.** The scikit-learn example [Post-tuning the decision threshold for cost-sensitive learning](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html) scores each decision in euros. Refusing a fraud gains 50, accepting a fraud loses its amount, refusing a legitimate payment costs 5, and accepting one earns 2% of its amount.
 
@@ -367,14 +418,18 @@ def business_metric(y_true, y_pred, amount):
     return fraud_refused + fraud_accepted + legit_refused + legit_accepted
 ```
 
-## Wrap-up and next steps
+### Challenges for data scientists
 
-*15:45 – 16:00 · 15 min*
+- **Hunt the leak.** Ask the agent to add `zip`, `merchant_state` and `errors` back as features. How much does average precision jump, and why should you not believe it?
+- **Shuffled against time-ordered.** Run the same model with both splits and explain the gap to a stakeholder in two sentences.
+- **Is the gain real?** How many folds or seeds would you need before trusting the difference between your two best runs?
+
+## Questions to take back to your projects
 
 - What worked, what was missing, what you would need to use this on your own projects.
 - Fraud labels arrive late, after chargebacks. How long a gap should the split leave, and what would make the labels more reliable?
 - How often would you refit this model in production, and what would trigger it?
-- Going further: how Probabl can support DecideOM in adapting the agent to your own methods (for example, starting a project from an ML use-case "ID card"), working alongside your engineers so the know-how stays with your team.
+- Going further: how Probabl can support Technology & Strategy in adapting the agent to your own methods (for example, starting a project from an ML use-case "ID card"), working alongside your engineers so the know-how stays with your team.
 
 ### Go further
 
