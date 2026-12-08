@@ -76,7 +76,7 @@ The agent leads the workflow. Your job is to steer it, question it and make the 
 *17:00 · about 5 min*
 
 1. **Join Skore Hub.** Open the invitation and create an account if you don't have one. [Open the Skore Hub invitation →](https://api.skore.probabl.ai/identity/invitations/42fb3c42-d291-43e7-af40-7de5e4df4e39?success_uri=https://skore.probabl.ai/login/success)
-2. **Open your environment.** Open the hosted VS Code link and enter the password you received. Enter your **first name**, then start a project. Each project is your own copy of the tutorial. To start again from scratch, click **Change project** at the bottom left of VS Code. Everything is pre-installed (Python packages, the agent harness `pi`, the Skore extensions) and the fraud dataset is in `data/`.
+2. **Open your environment.** Go to [workshop.probabl.ai](https://workshop.probabl.ai) and connect, then start a project. Each project is your own copy of the tutorial. To start again from scratch, click **Change project** at the bottom left of VS Code. Everything is pre-installed (Python packages, the agent harness `pi`, the Skore extensions) and the fraud dataset is in `data/`.
 3. **Check the agent.** Pi is already running in the **pi** tab, next to this guide. Type `hello`. If you closed it, open a terminal in VS Code and type `pi`.
 
 All you need is a laptop with a recent browser. You can talk to the agent in French or English.
